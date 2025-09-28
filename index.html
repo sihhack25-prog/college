@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Internship Management System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="styles/main.css">
+</head>
+<body>
+    <div id="app">
+        <!-- Login Screen -->
+        <div id="loginScreen" class="screen active">
+            <div class="login-container">
+                <div class="login-header">
+                    <h1><i class="fas fa-graduation-cap"></i> Campus Internship Portal</h1>
+                    <p>Streamlining internships from application to placement</p>
+                </div>
+                
+                <div class="login-tabs">
+                    <button class="tab-btn active" data-role="student">Student</button>
+                    <button class="tab-btn" data-role="company">Company</button>
+                    <button class="tab-btn" data-role="admin">Admin</button>
+                </div>
+
+                <form id="loginForm" class="login-form">
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="password" id="password" placeholder="Password" required>
+                    </div>
+                    <button type="submit" class="btn-primary">Login</button>
+                    
+                    <div class="google-signin" id="googleSignin" style="display: none;">
+                        <button type="button" class="btn-google">
+                            <i class="fab fa-google"></i> Sign in with Google
+                        </button>
+                    </div>
+                    
+                    <div class="register-link">
+                        Don't have an account? <a href="#" id="showRegister">Register here</a>
+                    </div>
+                </form>
+
+                <!-- Test Credentials -->
+                <div class="test-credentials">
+                    <h4>Test Credentials:</h4>
+                    <div class="credential-item">
+                        <strong>Company:</strong> hr@google.com / google123
+                    </div>
+                    <div class="credential-item">
+                        <strong>Admin:</strong> admin@college.edu / admin123
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Registration Screen -->
+        <div id="registerScreen" class="screen">
+            <div class="register-container">
+                <div class="register-header">
+                    <h2>Create Account</h2>
+                    <button id="backToLogin" class="btn-back"><i class="fas fa-arrow-left"></i></button>
+                </div>
+                
+                <form id="registerForm" class="register-form">
+                    <div id="studentFields" class="role-fields">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    
+                    <div id="companyFields" class="role-fields" style="display: none;">
+                        <input type="text" placeholder="Company Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="text" placeholder="GST Number" required>
+                        <input type="text" placeholder="Contact Person" required>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    
+                    <div id="adminFields" class="role-fields" style="display: none;">
+                        <input type="text" placeholder="Full Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <input type="text" placeholder="College ID" required>
+                        <input type="password" placeholder="Password" required>
+                    </div>
+                    
+                    <button type="submit" class="btn-primary">Register</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Student Dashboard -->
+        <div id="studentDashboard" class="screen dashboard">
+            <nav class="navbar student-theme">
+                <div class="nav-brand">
+                    <i class="fas fa-user-graduate"></i> Student Portal
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+                    <a href="#" class="nav-item" data-section="profile">Profile</a>
+                    <a href="#" class="nav-item" data-section="applications">Applications</a>
+                    <a href="#" class="nav-item" data-section="internships">Browse</a>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+            
+            <div class="dashboard-content">
+                <div id="studentDashboardSection" class="section active">
+                    <div class="welcome-header">
+                        <h2>Welcome back, Student!</h2>
+                        <p>Track your internship journey</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-paper-plane"></i>
+                            <h3>5</h3>
+                            <p>Applications Sent</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-eye"></i>
+                            <h3>2</h3>
+                            <p>Under Review</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-calendar-check"></i>
+                            <h3>1</h3>
+                            <p>Interviews</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-activities">
+                        <h3>Recent Activities</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <i class="fas fa-check-circle text-success"></i>
+                                <span>Application submitted to Google</span>
+                                <small>2 hours ago</small>
+                            </div>
+                            <div class="activity-item">
+                                <i class="fas fa-eye text-warning"></i>
+                                <span>Microsoft reviewed your application</span>
+                                <small>1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="studentProfileSection" class="section">
+                    <h2>Profile Management</h2>
+                    <div class="profile-form">
+                        <div class="form-group">
+                            <label>LinkedIn Profile</label>
+                            <input type="url" value="linkedin.com/in/kishore" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>GitHub Profile</label>
+                            <input type="url" value="github.com/kishore" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Resume</label>
+                            <div class="file-upload">
+                                <span>resume_kishore.pdf</span>
+                                <button class="btn-secondary">Update</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="studentApplicationsSection" class="section">
+                    <h2>My Applications</h2>
+                    <div class="applications-list">
+                        <div class="application-card">
+                            <div class="company-logo">G</div>
+                            <div class="application-details">
+                                <h4>Google Summer Internship</h4>
+                                <p>Software Developer</p>
+                                <div class="application-meta">
+                                    <span class="status under-review">Under Review</span>
+                                    <span class="date">Applied: Dec 15, 2025</span>
+                                </div>
+                                <p class="mentor">Mentor: Dr. Kishore Kumar</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="studentInternshipsSection" class="section">
+                    <h2>Available Internships</h2>
+                    <div class="internships-grid">
+                        <div class="internship-card">
+                            <div class="company-header">
+                                <div class="company-logo">G</div>
+                                <div>
+                                    <h4>Google</h4>
+                                    <p>Software Developer</p>
+                                </div>
+                            </div>
+                            <div class="internship-details">
+                                <p><i class="fas fa-money-bill"></i> ₹50,000/month</p>
+                                <p><i class="fas fa-clock"></i> 6 months</p>
+                                <p><i class="fas fa-map-marker"></i> Bangalore</p>
+                            </div>
+                            <button class="btn-primary">Apply Now</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Company Dashboard -->
+        <div id="companyDashboard" class="screen dashboard">
+            <nav class="navbar company-theme">
+                <div class="nav-brand">
+                    <i class="fas fa-building"></i> Company Portal
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+                    <a href="#" class="nav-item" data-section="post">Post Internship</a>
+                    <a href="#" class="nav-item" data-section="applications">Applications</a>
+                    <a href="#" class="nav-item" data-section="profile">Profile</a>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+            
+            <div class="dashboard-content">
+                <div id="companyDashboardSection" class="section active">
+                    <div class="welcome-header company-gradient">
+                        <h2>Welcome, Google Inc.</h2>
+                        <p>Manage your internship programs</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <i class="fas fa-briefcase"></i>
+                            <h3>5</h3>
+                            <p>Active Jobs</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-users"></i>
+                            <h3>142</h3>
+                            <p>Applications</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-user-check"></i>
+                            <h3>23</h3>
+                            <p>Hired</p>
+                        </div>
+                    </div>
+                    
+                    <div class="recent-applications">
+                        <h3>Recent Applications</h3>
+                        <div class="applications-list">
+                            <div class="application-item">
+                                <div class="applicant-info">
+                                    <h4>Rahul Sharma</h4>
+                                    <p>Software Developer • CSE • CGPA: 8.5</p>
+                                </div>
+                                <div class="application-actions">
+                                    <button class="btn-success">Approve</button>
+                                    <button class="btn-danger">Reject</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="companyPostSection" class="section">
+                    <h2>Post New Internship</h2>
+                    <form class="post-internship-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Job Title</label>
+                                <input type="text" placeholder="e.g. Software Developer Intern" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <select required>
+                                    <option value="">Select Department</option>
+                                    <option value="cse">Computer Science</option>
+                                    <option value="ece">Electronics</option>
+                                    <option value="me">Mechanical</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Description</label>
+                            <textarea placeholder="Job description and requirements" rows="4" required></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label>Stipend (₹/month)</label>
+                                <input type="number" placeholder="50000" required>
+                            </div>
+                            <div class="form-group">
+                                <label>Duration (months)</label>
+                                <input type="number" placeholder="6" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Location</label>
+                            <input type="text" placeholder="Bangalore, India" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Application Deadline</label>
+                            <input type="date" required>
+                        </div>
+                        <button type="submit" class="btn-primary">Post Internship</button>
+                    </form>
+                </div>
+                
+                <div id="companyApplicationsSection" class="section">
+                    <h2>Manage Applications</h2>
+                    <div class="applications-list">
+                        <div class="application-card detailed">
+                            <div class="applicant-header">
+                                <h4>Rahul Sharma</h4>
+                                <span class="status pending">Pending</span>
+                            </div>
+                            <p>Software Developer • Applied: Dec 15, 2025</p>
+                            <div class="applicant-details">
+                                <p><strong>CGPA:</strong> 8.5 • <strong>Department:</strong> CSE</p>
+                                <p><strong>Skills:</strong> Java, Python, React</p>
+                            </div>
+                            <div class="application-actions">
+                                <button class="btn-success">Shortlist</button>
+                                <button class="btn-warning">Review</button>
+                                <button class="btn-danger">Reject</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="companyProfileSection" class="section">
+                    <h2>Company Profile</h2>
+                    <div class="profile-info">
+                        <div class="info-group">
+                            <label>Company Name</label>
+                            <p>Google Inc.</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Industry</label>
+                            <p>Technology</p>
+                        </div>
+                        <div class="info-group">
+                            <label>Email</label>
+                            <p>hr@google.com</p>
+                        </div>
+                        <div class="info-group">
+                            <label>GST Number</label>
+                            <p>29ABCDE1234F1Z5</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admin Dashboard -->
+        <div id="adminDashboard" class="screen dashboard">
+            <nav class="navbar admin-theme">
+                <div class="nav-brand">
+                    <i class="fas fa-user-shield"></i> Admin Panel
+                </div>
+                <div class="nav-menu">
+                    <a href="#" class="nav-item active" data-section="dashboard">Dashboard</a>
+                    <a href="#" class="nav-item" data-section="analytics">Analytics</a>
+                    <a href="#" class="nav-item" data-section="internships">Internships</a>
+                    <a href="#" class="nav-item" data-section="students">Students</a>
+                    <a href="#" class="nav-item" data-section="settings">Settings</a>
+                </div>
+                <button class="btn-logout" onclick="logout()">Logout</button>
+            </nav>
+            
+            <div class="dashboard-content">
+                <div id="adminDashboardSection" class="section active">
+                    <div class="welcome-header">
+                        <h2>Admin Dashboard</h2>
+                        <p>Complete system overview</p>
+                    </div>
+                    
+                    <div class="kpi-cards">
+                        <div class="kpi-card">
+                            <i class="fas fa-users"></i>
+                            <div class="kpi-content">
+                                <h3>1,247</h3>
+                                <p>Total Students</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <i class="fas fa-briefcase"></i>
+                            <div class="kpi-content">
+                                <h3>89</h3>
+                                <p>Active Internships</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <i class="fas fa-chart-line"></i>
+                            <div class="kpi-content">
+                                <h3>78%</h3>
+                                <p>Placement Rate</p>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <i class="fas fa-clock"></i>
+                            <div class="kpi-content">
+                                <h3>23</h3>
+                                <p>Pending Approvals</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-grid">
+                        <div class="chart-container">
+                            <h3>Placement Trends</h3>
+                            <canvas id="placementChart"></canvas>
+                        </div>
+                        
+                        <div class="department-stats">
+                            <h3>Department Distribution</h3>
+                            <div class="dept-item">
+                                <span>Computer Science</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 35%"></div>
+                                </div>
+                                <span>35%</span>
+                            </div>
+                            <div class="dept-item">
+                                <span>Electronics</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 25%"></div>
+                                </div>
+                                <span>25%</span>
+                            </div>
+                            <div class="dept-item">
+                                <span>Mechanical</span>
+                                <div class="progress-bar">
+                                    <div class="progress" style="width: 20%"></div>
+                                </div>
+                                <span>20%</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="upcoming-deadlines">
+                        <h3>Upcoming Deadlines</h3>
+                        <div class="deadline-list">
+                            <div class="deadline-item">
+                                <span class="company">Amazon</span>
+                                <span class="date">Dec 25, 2025</span>
+                            </div>
+                            <div class="deadline-item">
+                                <span class="company">Google</span>
+                                <span class="date">Dec 30, 2025</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="adminAnalyticsSection" class="section">
+                    <h2>Analytics Overview</h2>
+                    <div class="analytics-metrics">
+                        <div class="metric-card">
+                            <h3>342</h3>
+                            <p>Total Placements</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>78.5%</h3>
+                            <p>Success Rate</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>₹4.2L</h3>
+                            <p>Avg Package</p>
+                        </div>
+                        <div class="metric-card">
+                            <h3>89</h3>
+                            <p>Companies</p>
+                        </div>
+                    </div>
+                    
+                    <div class="export-options">
+                        <button class="btn-secondary"><i class="fas fa-file-pdf"></i> Export PDF</button>
+                        <button class="btn-secondary"><i class="fas fa-file-excel"></i> Export Excel</button>
+                        <button class="btn-secondary"><i class="fas fa-share"></i> Share Report</button>
+                    </div>
+                </div>
+                
+                <div id="adminInternshipsSection" class="section">
+                    <h2>Manage Internships</h2>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="number">89</span>
+                            <span class="label">Total</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="number">67</span>
+                            <span class="label">Active</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="number">22</span>
+                            <span class="label">Closed</span>
+                        </div>
+                    </div>
+                    
+                    <div class="internships-table">
+                        <div class="table-header">
+                            <span>Company</span>
+                            <span>Position</span>
+                            <span>Stipend</span>
+                            <span>Applications</span>
+                            <span>Status</span>
+                        </div>
+                        <div class="table-row">
+                            <span>Google</span>
+                            <span>Software Developer</span>
+                            <span>₹50,000</span>
+                            <span>45</span>
+                            <span class="status active">Active</span>
+                        </div>
+                        <div class="table-row">
+                            <span>Microsoft</span>
+                            <span>Data Science</span>
+                            <span>₹45,000</span>
+                            <span>32</span>
+                            <span class="status active">Active</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="adminStudentsSection" class="section">
+                    <h2>Students Management</h2>
+                    <div class="stats-row">
+                        <div class="stat-item">
+                            <span class="number">1,247</span>
+                            <span class="label">Total</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="number">342</span>
+                            <span class="label">Placed</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="number">905</span>
+                            <span class="label">Active</span>
+                        </div>
+                    </div>
+                    
+                    <div class="students-list">
+                        <div class="student-card">
+                            <div class="student-info">
+                                <h4>Rahul Sharma</h4>
+                                <p>CSE • CGPA: 8.5</p>
+                            </div>
+                            <div class="student-status">
+                                <span class="status placed">Placed at Google</span>
+                            </div>
+                        </div>
+                        <div class="student-card">
+                            <div class="student-info">
+                                <h4>Priya Patel</h4>
+                                <p>ECE • CGPA: 8.2</p>
+                            </div>
+                            <div class="student-status">
+                                <span class="status interviewing">Interviewing at Microsoft</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="adminSettingsSection" class="section">
+                    <h2>Settings</h2>
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <h4>Account Settings</h4>
+                            <div class="setting-item">
+                                <label>Auto-approval</label>
+                                <input type="checkbox" class="toggle">
+                            </div>
+                        </div>
+                        <div class="setting-group">
+                            <h4>Notifications</h4>
+                            <div class="setting-item">
+                                <label>Email notifications</label>
+                                <input type="checkbox" class="toggle" checked>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="scripts/main.js"></script>
+</body>
+</html>
