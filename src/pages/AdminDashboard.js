@@ -53,9 +53,9 @@ const AdminDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="welcome-header admin">
-        <h2>Admin Dashboard</h2>
-        <p>Complete system overview</p>
+      <div className="welcome-header">
+        <h2>🛡️ Admin Dashboard</h2>
+        <p>Complete system overview and analytics</p>
       </div>
       
       <div className="grid grid-4 mb-20">
@@ -221,8 +221,8 @@ const AdminDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="animated-gradient" style={{ padding: '40px', borderRadius: '20px', marginBottom: '30px', textAlign: 'center', color: 'white' }}>
-        <h2 style={{ fontSize: '32px', marginBottom: '10px' }}>📊 Advanced Analytics</h2>
+      <div className="welcome-header">
+        <h2>📊 Advanced Analytics</h2>
         <p>Comprehensive insights and data-driven decisions</p>
       </div>
 
@@ -510,8 +510,8 @@ const AdminDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="animated-gradient" style={{ padding: '40px', borderRadius: '20px', marginBottom: '30px', textAlign: 'center', color: 'white' }}>
-        <h2 style={{ fontSize: '32px', marginBottom: '10px' }}>⚙️ System Settings</h2>
+      <div className="welcome-header">
+        <h2>⚙️ System Settings</h2>
         <p>Configure and manage your internship portal</p>
       </div>
 

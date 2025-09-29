@@ -1,9 +1,9 @@
 import { useState } from 'react';
 
 const testCredentials = {
-  student: { email: 'kishore@college.edu', password: 'kishore123' },
+  student: { email: 'student@college.edu', password: 'student123' },
   company: { email: 'hr@google.com', password: 'google123' },
-  admin: { email: 'kishore.admin@college.edu', password: 'admin123' }
+  admin: { email: 'admin@college.edu', password: 'admin123' }
 };
 
 export const useAuth = () => {

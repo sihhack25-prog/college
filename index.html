@@ -103,6 +103,8 @@
                     <a href="#" class="nav-item" data-section="profile">Profile</a>
                     <a href="#" class="nav-item" data-section="applications">Applications</a>
                     <a href="#" class="nav-item" data-section="internships">Browse</a>
+                    <a href="#" class="nav-item" data-section="ats">ATS Scorer</a>
+                    <a href="#" class="nav-item" data-section="recommendations">Recommendations</a>
                 </div>
                 <button class="btn-logout" onclick="logout()">Logout</button>
             </nav>
@@ -190,21 +192,69 @@
                 
                 <div id="studentInternshipsSection" class="section">
                     <h2>Available Internships</h2>
-                    <div class="internships-grid">
-                        <div class="internship-card">
-                            <div class="company-header">
-                                <div class="company-logo">G</div>
-                                <div>
-                                    <h4>Google</h4>
-                                    <p>Software Developer</p>
+                    <div class="search-filters">
+                        <input type="text" id="searchInternships" placeholder="Search internships..." class="search-input">
+                        <select id="locationFilter" class="filter-select">
+                            <option value="">All Locations</option>
+                            <option value="bangalore">Bangalore</option>
+                            <option value="mumbai">Mumbai</option>
+                            <option value="delhi">Delhi</option>
+                        </select>
+                        <button class="btn-secondary" onclick="refreshInternships()">🔄 Refresh from Web</button>
+                    </div>
+                    <div class="internships-grid" id="internshipsGrid">
+                        <!-- Internships will be loaded dynamically -->
+                    </div>
+                </div>
+                
+                <div id="studentAtsSection" class="section">
+                    <h2>📄 ATS Resume Scorer</h2>
+                    <div class="ats-container">
+                        <div class="upload-area">
+                            <input type="file" id="resumeUpload" accept=".pdf,.docx" style="display: none;">
+                            <div class="upload-box" onclick="document.getElementById('resumeUpload').click()">
+                                <i class="fas fa-cloud-upload-alt"></i>
+                                <h3>Upload Your Resume</h3>
+                                <p>Supports PDF and DOCX files</p>
+                            </div>
+                        </div>
+                        <div id="atsResults" class="ats-results" style="display: none;">
+                            <div class="score-display">
+                                <div class="score-circle">
+                                    <span id="atsScore">0</span>
+                                    <small>/100</small>
+                                </div>
+                                <h3>ATS Score</h3>
+                            </div>
+                            <div class="analysis-details">
+                                <div id="analysisContent"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div id="studentRecommendationsSection" class="section">
+                    <h2>🎯 Personalized Recommendations</h2>
+                    <div class="recommendations-container">
+                        <div class="student-profile-card">
+                            <h3>Your Profile</h3>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span class="label">Department:</span>
+                                    <span class="value">Computer Science</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">CGPA:</span>
+                                    <span class="value">8.5</span>
+                                </div>
+                                <div class="stat">
+                                    <span class="label">Skills:</span>
+                                    <span class="value">Python, Java, React</span>
                                 </div>
                             </div>
-                            <div class="internship-details">
-                                <p><i class="fas fa-money-bill"></i> ₹50,000/month</p>
-                                <p><i class="fas fa-clock"></i> 6 months</p>
-                                <p><i class="fas fa-map-marker"></i> Bangalore</p>
-                            </div>
-                            <button class="btn-primary">Apply Now</button>
+                        </div>
+                        <div class="recommendations-list" id="recommendationsList">
+                            <!-- Recommendations will be loaded dynamically -->
                         </div>
                     </div>
                 </div>

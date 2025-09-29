@@ -8,6 +8,8 @@ const Navbar = ({ user, activeSection, onSectionChange, onLogout }) => {
         return [
           { id: 'dashboard', label: 'Dashboard', icon: 'fas fa-home' },
           { id: 'recommendations', label: 'Recommendations', icon: 'fas fa-star' },
+          { id: 'ats', label: 'ATS Scorer', icon: 'fas fa-file-alt' },
+          { id: 'scraper', label: 'Live Jobs', icon: 'fas fa-sync-alt' },
           { id: 'profile', label: 'Profile', icon: 'fas fa-user' },
           { id: 'applications', label: 'Applications', icon: 'fas fa-paper-plane' },
           { id: 'internships', label: 'Browse', icon: 'fas fa-search' }

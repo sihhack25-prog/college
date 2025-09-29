@@ -27,9 +27,9 @@ const CompanyDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="welcome-header company">
-        <h2>Welcome, {user.name}</h2>
-        <p>Manage your internship programs</p>
+      <div className="welcome-header">
+        <h2>🏢 Welcome, {user.name}</h2>
+        <p>Manage your internship programs and applications</p>
       </div>
       
       <div className="stats-grid">
@@ -109,7 +109,10 @@ const CompanyDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <h2>Post New Internship</h2>
+      <div className="welcome-header">
+        <h2>➕ Post New Internship</h2>
+        <p>Create exciting opportunities for talented students</p>
+      </div>
       <div className="card">
         <form onSubmit={handlePostInternship}>
           <div className="grid grid-2">
@@ -168,7 +171,10 @@ const CompanyDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <h2>Manage Applications</h2>
+      <div className="welcome-header">
+        <h2>📋 Manage Applications</h2>
+        <p>Review and process student applications</p>
+      </div>
       {applications.map((app, index) => (
         <motion.div
           key={app.id}
@@ -226,7 +232,10 @@ const CompanyDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <h2>Company Profile</h2>
+      <div className="welcome-header">
+        <h2>🏢 Company Profile</h2>
+        <p>Manage your company information and settings</p>
+      </div>
       <div className="card">
         <div className="grid grid-2">
           <div>

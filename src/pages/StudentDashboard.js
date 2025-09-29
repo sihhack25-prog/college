@@ -4,6 +4,8 @@ import Navbar from '../components/Navbar';
 import { sampleData } from '../utils/sampleData';
 import RecommendationsPage from './RecommendationsPage';
 import ProfilePage from './ProfilePage';
+import ATSScorer from '../components/ATSScorer';
+import WebScraper from '../components/WebScraper';
 
 const StudentDashboard = ({ user, onLogout, showNotification }) => {
   const [activeSection, setActiveSection] = useState('dashboard');
@@ -30,7 +32,7 @@ const StudentDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="welcome-header animated-gradient">
+      <div className="welcome-header">
         <div className="profile-avatar">K</div>
         <h2>Welcome back, Kishore Kumar! 🚀</h2>
         <p>Your internship journey awaits - let's make it amazing!</p>
@@ -105,8 +107,8 @@ const StudentDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="animated-gradient" style={{ padding: '40px', borderRadius: '20px', marginBottom: '30px', textAlign: 'center', color: 'white' }}>
-        <h2 style={{ fontSize: '32px', marginBottom: '10px' }}>📋 My Applications</h2>
+      <div className="welcome-header">
+        <h2>📋 My Applications</h2>
         <p>Track your internship application journey</p>
       </div>
       
@@ -180,8 +182,8 @@ const StudentDashboard = ({ user, onLogout, showNotification }) => {
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3 }}
     >
-      <div className="animated-gradient" style={{ padding: '40px', borderRadius: '20px', marginBottom: '30px', textAlign: 'center', color: 'white' }}>
-        <h2 style={{ fontSize: '32px', marginBottom: '10px' }}>🔍 Browse Internships</h2>
+      <div className="welcome-header">
+        <h2>🔍 Browse Internships</h2>
         <p>Discover amazing opportunities from top companies</p>
       </div>
       
@@ -267,6 +269,8 @@ const StudentDashboard = ({ user, onLogout, showNotification }) => {
       case 'applications': return renderApplications();
       case 'internships': return renderInternships();
       case 'recommendations': return <RecommendationsPage showNotification={showNotification} />;
+      case 'ats': return <ATSScorer showNotification={showNotification} />;
+      case 'scraper': return <WebScraper showNotification={showNotification} onInternshipsUpdate={(data) => showNotification(`${data.length} new internships added!`, 'success')} />;
       default: return renderDashboard();
     }
   };

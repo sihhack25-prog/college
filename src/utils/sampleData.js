@@ -1,6 +1,6 @@
 export const sampleData = {
   students: [
-    { id: 1, name: 'Kishore Kumar', email: 'kishore@student.edu', department: 'CSE', cgpa: 9.2, status: 'placed', company: 'Google', skills: ['React', 'Node.js', 'Python'], year: '4th Year' },
+    { id: 1, name: 'Kishore Kumar', email: 'kishore@student.edu', department: 'CSE', cgpa: 8.5, status: 'active', company: null, skills: ['Python', 'JavaScript', 'React', 'Node.js', 'MongoDB'], year: '4th Year' },
     { id: 2, name: 'Priya Sharma', email: 'priya@student.edu', department: 'ECE', cgpa: 8.8, status: 'interviewing', company: 'Microsoft', skills: ['Java', 'Spring', 'AWS'], year: '3rd Year' },
     { id: 3, name: 'Rahul Patel', email: 'rahul@student.edu', department: 'ME', cgpa: 8.5, status: 'applied', company: null, skills: ['AutoCAD', 'SolidWorks', 'MATLAB'], year: '4th Year' },
     { id: 4, name: 'Sneha Singh', email: 'sneha@student.edu', department: 'CSE', cgpa: 9.1, status: 'placed', company: 'Amazon', skills: ['Python', 'Django', 'PostgreSQL'], year: '4th Year' },

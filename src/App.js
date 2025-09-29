@@ -18,8 +18,12 @@ function App() {
   };
 
   const handleLogin = (credentials) => {
-    login(credentials);
-    showNotification('Login successful!', 'success');
+    const success = login(credentials);
+    if (success) {
+      showNotification('Login successful!', 'success');
+    } else {
+      showNotification('Invalid credentials. Please check email and password.', 'error');
+    }
   };
 
   const handleLogout = () => {

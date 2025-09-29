@@ -5,10 +5,10 @@ let currentRole = 'student';
 // Sample Data
 const sampleData = {
     students: [
-        { id: 1, name: 'Rahul Sharma', email: 'rahul@student.edu', department: 'CSE', cgpa: 8.5, status: 'placed', company: 'Google' },
-        { id: 2, name: 'Priya Patel', email: 'priya@student.edu', department: 'ECE', cgpa: 8.2, status: 'interviewing', company: 'Microsoft' },
-        { id: 3, name: 'Amit Kumar', email: 'amit@student.edu', department: 'ME', cgpa: 7.8, status: 'applied', company: null },
-        { id: 4, name: 'Sneha Singh', email: 'sneha@student.edu', department: 'CSE', cgpa: 9.1, status: 'placed', company: 'Amazon' }
+        { id: 1, name: 'Rahul Sharma', email: 'rahul@student.edu', department: 'CSE', cgpa: 8.5, skills: ['Python', 'Java', 'React'], status: 'placed', company: 'Google' },
+        { id: 2, name: 'Priya Patel', email: 'priya@student.edu', department: 'ECE', cgpa: 8.2, skills: ['C++', 'MATLAB', 'IoT'], status: 'interviewing', company: 'Microsoft' },
+        { id: 3, name: 'Amit Kumar', email: 'amit@student.edu', department: 'ME', cgpa: 7.8, skills: ['CAD', 'Python', 'ML'], status: 'applied', company: null },
+        { id: 4, name: 'Sneha Singh', email: 'sneha@student.edu', department: 'CSE', cgpa: 9.1, skills: ['Python', 'AI', 'Django'], status: 'placed', company: 'Amazon' }
     ],
     companies: [
         { id: 1, name: 'Google Inc.', email: 'hr@google.com', gst: '29ABCDE1234F1Z5', contact: 'HR Manager' },
@@ -17,10 +17,12 @@ const sampleData = {
         { id: 4, name: 'Apple Inc.', email: 'hr@apple.com', gst: '29RSTUV3456P4Q8', contact: 'HR Director' }
     ],
     internships: [
-        { id: 1, company: 'Google', title: 'Software Developer', stipend: 50000, duration: 6, location: 'Bangalore', applications: 45, status: 'active', deadline: '2025-12-25' },
-        { id: 2, company: 'Microsoft', title: 'Data Science Intern', stipend: 45000, duration: 4, location: 'Hyderabad', applications: 32, status: 'active', deadline: '2025-12-30' },
-        { id: 3, company: 'Amazon', title: 'Full Stack Developer', stipend: 40000, duration: 6, location: 'Chennai', applications: 28, status: 'active', deadline: '2025-12-28' },
-        { id: 4, company: 'Apple', title: 'Mobile Developer', stipend: 55000, duration: 5, location: 'Mumbai', applications: 38, status: 'active', deadline: '2025-12-31' }
+        { id: 1, company: 'Google', title: 'Software Developer', skills_required: ['Python', 'Java', 'React'], stipend: 50000, duration: 6, location: 'Bangalore', applications: 45, status: 'active', deadline: '2025-12-25' },
+        { id: 2, company: 'Microsoft', title: 'Data Science Intern', skills_required: ['Python', 'ML', 'SQL'], stipend: 45000, duration: 4, location: 'Hyderabad', applications: 32, status: 'active', deadline: '2025-12-30' },
+        { id: 3, company: 'Amazon', title: 'Full Stack Developer', skills_required: ['JavaScript', 'Node.js', 'AWS'], stipend: 40000, duration: 6, location: 'Chennai', applications: 28, status: 'active', deadline: '2025-12-28' },
+        { id: 4, company: 'Apple', title: 'Mobile Developer', skills_required: ['Swift', 'iOS', 'Xcode'], stipend: 55000, duration: 5, location: 'Mumbai', applications: 38, status: 'active', deadline: '2025-12-31' },
+        { id: 5, company: 'TCS', title: 'Software Engineer Intern', skills_required: ['Java', 'Spring', 'MySQL'], stipend: 25000, duration: 6, location: 'Mumbai', applications: 67, status: 'active', deadline: '2025-12-20', source: 'scraped' },
+        { id: 6, company: 'Infosys', title: 'Data Analyst Intern', skills_required: ['Python', 'SQL', 'Tableau'], stipend: 30000, duration: 4, location: 'Bangalore', applications: 45, status: 'active', deadline: '2025-12-22', source: 'scraped' }
     ],
     applications: [
         { id: 1, studentId: 1, internshipId: 1, status: 'under-review', appliedDate: '2025-12-15', mentor: 'Dr. Kishore Kumar' },
@@ -50,6 +52,7 @@ document.addEventListener('DOMContentLoaded', function() {
     initializeEventListeners();
     showScreen('login');
     initializeCharts();
+    initializeATS();
 });
 
 // Event Listeners
@@ -201,29 +204,7 @@ function loadDashboardData(role) {
     }
 }
 
-function loadStudentData() {
-    // Load student-specific data
-    const internshipsGrid = document.querySelector('#studentInternshipsSection .internships-grid');
-    if (internshipsGrid) {
-        internshipsGrid.innerHTML = sampleData.internships.map(internship => `
-            <div class="internship-card">
-                <div class="company-header">
-                    <div class="company-logo">${internship.company.charAt(0)}</div>
-                    <div>
-                        <h4>${internship.company}</h4>
-                        <p>${internship.title}</p>
-                    </div>
-                </div>
-                <div class="internship-details">
-                    <p><i class="fas fa-money-bill"></i> ₹${internship.stipend.toLocaleString()}/month</p>
-                    <p><i class="fas fa-clock"></i> ${internship.duration} months</p>
-                    <p><i class="fas fa-map-marker"></i> ${internship.location}</p>
-                </div>
-                <button class="btn-primary">Apply Now</button>
-            </div>
-        `).join('');
-    }
-}
+// This function is now replaced by the enhanced loadStudentData above
 
 function loadCompanyData() {
     // Load company-specific data
@@ -514,3 +495,281 @@ const mobileStyles = `
 const styleSheet = document.createElement('style');
 styleSheet.textContent = mobileStyles;
 document.head.appendChild(styleSheet);
+
+// ATS Resume Scorer Functions
+function initializeATS() {
+    const resumeUpload = document.getElementById('resumeUpload');
+    if (resumeUpload) {
+        resumeUpload.addEventListener('change', handleResumeUpload);
+    }
+}
+
+function handleResumeUpload(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    
+    const allowedTypes = ['application/pdf', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    if (!allowedTypes.includes(file.type)) {
+        showNotification('Please upload a PDF or DOCX file', 'error');
+        return;
+    }
+    
+    showNotification('Analyzing resume...', 'info');
+    
+    // Simulate ATS analysis (in real implementation, this would call your Python backend)
+    setTimeout(() => {
+        const mockScore = Math.floor(Math.random() * 20) + 80; // Random score between 80-100
+        displayATSResults(mockScore, file.name);
+    }, 2000);
+}
+
+function displayATSResults(score, fileName) {
+    const atsResults = document.getElementById('atsResults');
+    const atsScore = document.getElementById('atsScore');
+    const analysisContent = document.getElementById('analysisContent');
+    
+    atsScore.textContent = score;
+    atsResults.style.display = 'block';
+    
+    const mockAnalysis = `
+        <div class="analysis-section">
+            <h4>📄 File: ${fileName}</h4>
+            <h4>✅ Key Strengths:</h4>
+            <ul>
+                <li>Strong technical skills section</li>
+                <li>Clear work experience format</li>
+                <li>Relevant keywords present</li>
+            </ul>
+            <h4>⚠️ Areas for Improvement:</h4>
+            <ul>
+                <li>Add more quantified achievements</li>
+                <li>Include relevant certifications</li>
+                <li>Optimize keyword density</li>
+            </ul>
+            <h4>🎯 Recommendations:</h4>
+            <ul>
+                <li>Add action verbs to descriptions</li>
+                <li>Include project outcomes with metrics</li>
+                <li>Tailor skills to job requirements</li>
+            </ul>
+        </div>
+    `;
+    
+    analysisContent.innerHTML = mockAnalysis;
+    
+    // Animate score
+    animateScore(score);
+    
+    showNotification(`ATS Analysis complete! Score: ${score}/100`, 'success');
+}
+
+function animateScore(targetScore) {
+    const scoreElement = document.getElementById('atsScore');
+    let currentScore = 0;
+    const increment = targetScore / 50;
+    
+    const animation = setInterval(() => {
+        currentScore += increment;
+        if (currentScore >= targetScore) {
+            currentScore = targetScore;
+            clearInterval(animation);
+        }
+        scoreElement.textContent = Math.floor(currentScore);
+    }, 20);
+}
+
+// Recommendation System Functions
+function calculateSkillMatch(studentSkills, requiredSkills) {
+    if (!studentSkills || !requiredSkills) return 0;
+    
+    const studentSet = new Set(studentSkills.map(skill => skill.toLowerCase()));
+    const requiredSet = new Set(requiredSkills.map(skill => skill.toLowerCase()));
+    
+    const intersection = new Set([...studentSet].filter(x => requiredSet.has(x)));
+    return (intersection.size / requiredSet.size) * 100;
+}
+
+function getRecommendations(studentId) {
+    const student = sampleData.students.find(s => s.id === studentId);
+    if (!student) return [];
+    
+    const recommendations = sampleData.internships.map(internship => {
+        const skillMatch = calculateSkillMatch(student.skills, internship.skills_required);
+        const cgpaBonus = Math.min((student.cgpa - 7.0) * 10, 20);
+        const totalScore = skillMatch + cgpaBonus;
+        
+        return {
+            internship,
+            matchScore: totalScore,
+            skillMatch,
+            cgpaBonus
+        };
+    });
+    
+    return recommendations.sort((a, b) => b.matchScore - a.matchScore);
+}
+
+function loadRecommendations() {
+    const currentStudentId = 1; // In real app, get from current user
+    const recommendations = getRecommendations(currentStudentId);
+    const recommendationsList = document.getElementById('recommendationsList');
+    
+    if (!recommendationsList) return;
+    
+    const html = recommendations.slice(0, 3).map((rec, index) => {
+        const internship = rec.internship;
+        const matchColor = rec.matchScore >= 80 ? '#28a745' : rec.matchScore >= 60 ? '#ffc107' : '#dc3545';
+        
+        return `
+            <div class="recommendation-card">
+                <div class="recommendation-header">
+                    <div class="company-info">
+                        <div class="company-logo">${internship.company.charAt(0)}</div>
+                        <div>
+                            <h4>${internship.company}</h4>
+                            <p>${internship.title}</p>
+                        </div>
+                    </div>
+                    <div class="match-score" style="color: ${matchColor}">
+                        <span class="score">${Math.round(rec.matchScore)}%</span>
+                        <small>Match</small>
+                    </div>
+                </div>
+                <div class="recommendation-details">
+                    <div class="detail-row">
+                        <span><i class="fas fa-map-marker-alt"></i> ${internship.location}</span>
+                        <span><i class="fas fa-money-bill"></i> ₹${internship.stipend.toLocaleString()}/month</span>
+                    </div>
+                    <div class="detail-row">
+                        <span><i class="fas fa-clock"></i> ${internship.duration} months</span>
+                        <span><i class="fas fa-users"></i> ${internship.applications} applicants</span>
+                    </div>
+                    <div class="skills-match">
+                        <strong>Required Skills:</strong> ${internship.skills_required.join(', ')}
+                    </div>
+                    <div class="match-breakdown">
+                        <small>Skill Match: ${Math.round(rec.skillMatch)}% | CGPA Bonus: ${Math.round(rec.cgpaBonus)}%</small>
+                    </div>
+                </div>
+                <div class="recommendation-actions">
+                    <button class="btn-primary" onclick="applyToInternship(${internship.id})">Apply Now</button>
+                    <button class="btn-secondary" onclick="viewInternshipDetails(${internship.id})">View Details</button>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    recommendationsList.innerHTML = html;
+}
+
+// Web Scraping Functions (Mock)
+function refreshInternships() {
+    showNotification('Fetching latest internships from web...', 'info');
+    
+    // Simulate web scraping delay
+    setTimeout(() => {
+        const scrapedInternships = [
+            { id: 7, company: 'Wipro', title: 'Web Developer Intern', skills_required: ['HTML', 'CSS', 'JavaScript'], stipend: 28000, duration: 5, location: 'Pune', applications: 23, status: 'active', deadline: '2025-12-18', source: 'scraped' },
+            { id: 8, company: 'HCL', title: 'Cloud Engineer Intern', skills_required: ['AWS', 'Docker', 'Kubernetes'], stipend: 35000, duration: 6, location: 'Noida', applications: 31, status: 'active', deadline: '2025-12-24', source: 'scraped' }
+        ];
+        
+        // Add to existing data
+        sampleData.internships.push(...scrapedInternships);
+        
+        // Reload internships display
+        loadStudentData();
+        
+        showNotification(`Found ${scrapedInternships.length} new internships!`, 'success');
+    }, 1500);
+}
+
+// Enhanced Student Data Loading
+function loadStudentData() {
+    loadInternshipsGrid();
+    loadRecommendations();
+}
+
+function loadInternshipsGrid() {
+    const internshipsGrid = document.getElementById('internshipsGrid');
+    if (!internshipsGrid) return;
+    
+    const html = sampleData.internships.map(internship => {
+        const isScraped = internship.source === 'scraped';
+        const badgeHtml = isScraped ? '<span class="new-badge">🆕 New</span>' : '';
+        
+        return `
+            <div class="internship-card ${isScraped ? 'scraped' : ''}">
+                <div class="company-header">
+                    <div class="company-logo">${internship.company.charAt(0)}</div>
+                    <div>
+                        <h4>${internship.company} ${badgeHtml}</h4>
+                        <p>${internship.title}</p>
+                    </div>
+                </div>
+                <div class="internship-details">
+                    <p><i class="fas fa-money-bill"></i> ₹${internship.stipend.toLocaleString()}/month</p>
+                    <p><i class="fas fa-clock"></i> ${internship.duration} months</p>
+                    <p><i class="fas fa-map-marker"></i> ${internship.location}</p>
+                    <p><i class="fas fa-cogs"></i> ${internship.skills_required.join(', ')}</p>
+                </div>
+                <div class="internship-actions">
+                    <button class="btn-primary" onclick="applyToInternship(${internship.id})">Apply Now</button>
+                    <small>${internship.applications} applicants</small>
+                </div>
+            </div>
+        `;
+    }).join('');
+    
+    internshipsGrid.innerHTML = html;
+}
+
+function applyToInternship(internshipId) {
+    const internship = sampleData.internships.find(i => i.id === internshipId);
+    if (internship) {
+        showNotification(`Application submitted to ${internship.company}!`, 'success');
+        internship.applications += 1;
+        loadInternshipsGrid(); // Refresh to show updated application count
+    }
+}
+
+function viewInternshipDetails(internshipId) {
+    const internship = sampleData.internships.find(i => i.id === internshipId);
+    if (internship) {
+        showNotification(`Viewing details for ${internship.company} - ${internship.title}`, 'info');
+        // In real app, this would open a detailed modal or navigate to details page
+    }
+}
+
+// Search and Filter Functions
+function initializeSearchAndFilters() {
+    const searchInput = document.getElementById('searchInternships');
+    const locationFilter = document.getElementById('locationFilter');
+    
+    if (searchInput) {
+        searchInput.addEventListener('input', filterInternships);
+    }
+    
+    if (locationFilter) {
+        locationFilter.addEventListener('change', filterInternships);
+    }
+}
+
+function filterInternships() {
+    const searchTerm = document.getElementById('searchInternships')?.value.toLowerCase() || '';
+    const locationFilter = document.getElementById('locationFilter')?.value.toLowerCase() || '';
+    
+    const internshipCards = document.querySelectorAll('.internship-card');
+    
+    internshipCards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        const matchesSearch = !searchTerm || text.includes(searchTerm);
+        const matchesLocation = !locationFilter || text.includes(locationFilter);
+        
+        card.style.display = (matchesSearch && matchesLocation) ? 'block' : 'none';
+    });
+}
+
+// Initialize search and filters when DOM is loaded
+document.addEventListener('DOMContentLoaded', function() {
+    setTimeout(initializeSearchAndFilters, 100);
+});
